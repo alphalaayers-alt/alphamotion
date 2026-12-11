@@ -25,8 +25,12 @@
   ],
   "license": "MIT",
   "author": "AlphaLayers",
-  "homepage": "https://alphalayers.in",
+  "homepage": "https://alphamotion.alphalayers.in",
   "engines": {
     "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alphalaayers-alt/alphamotion.git"
   }
 }
