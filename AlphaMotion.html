@@ -1275,6 +1275,7 @@
       .vbar {
         display: flex;
         align-items: center;
+        justify-content: space-between;
         background: #0a0e0f;
         padding: 10px 14px;
         height: 42px;
@@ -1285,6 +1286,12 @@
         display: flex;
         gap: 6px;
         margin-right: 14px;
+      }
+      .vtab-group {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        margin-left: auto;
       }
       .dots i {
         width: 10px;
@@ -1701,9 +1708,9 @@
       <section class="hero">
         <h1 class="hero-title">
           <span id="heroTitle">Text that arrives with</span
-          ><span class="shine">AlphaMotion</span>
+          ><span class="shine" id="heroMotion">AlphaMotion</span>
         </h1>
-        <p>
+        <p id="heroDescription">
           Twenty quick reveal animations for expressive text, built for modern
           websites and React apps.
         </p>
@@ -2133,12 +2140,26 @@
         function snip(name) {
           return {
             html: [
+              "import 'alphamotion/style.css';",
+              "import { alphamotion } from 'alphamotion';",
               '<h1 data-am="' + name + '">Your text</h1>',
               "alphamotion.auto();",
             ],
             react: [
-              "import { AlphaMotion } from 'alphamotion/react';",
-              '<AlphaMotion as="h1" fx="' + name + '">Your text</AlphaMotion>',
+              "import { useEffect, useRef } from 'react';",
+              "import 'alphamotion/style.css';",
+              "import { alphamotion } from 'alphamotion';",
+              "",
+              "export default function Example() {",
+              "  const ref = useRef(null);",
+              "",
+              "  useEffect(() => {",
+              "    const animation = alphamotion(ref.current, '" + name + "');",
+              "    return () => animation.destroy();",
+              "  }, []);",
+              "",
+              "  return <h1 ref={ref}>Your text</h1>;",
+              "}",
             ],
           };
         }
@@ -2182,7 +2203,7 @@
             "</p></div>" +
             '<div class="actions"><div style="display:flex;gap:6px"><button class="primary mag replay">Replay</button><button class="flip">Code</button></div><button class="inst">npm i</button></div></div></div>' +
             '<div class="face back"><div class="vbar"><span class="dots"><i></i><i></i><i></i></span>' +
-            '<button class="vtab on" data-t="html">index.html</button><button class="vtab" data-t="react">App.jsx</button></div>' +
+            '<span class="vtab-group"><button class="vtab on" data-t="html">index.html</button><button class="vtab" data-t="react">App.jsx</button></span></div>' +
             '<div class="vbody"></div>' +
             '<div class="vfoot"><span>npm i alphamotion</span><div><button class="vcopy">Copy</button><button class="vback">Back</button></div></div></div>' +
             "</div>";
@@ -2236,6 +2257,10 @@
           });
         });
         var heroFx = alphamotion("#heroTitle", "slice");
+        var motionFx = alphamotion("#heroMotion", "slice");
+        var descriptionFx = alphamotion("#heroDescription", "orbit", {
+          onView: true,
+        });
 
         /* ---------- gallery filters ---------- */
         var filterButtons = document.querySelectorAll(".filter");
@@ -2311,7 +2336,7 @@
             localStorage.setItem("am-theme", next);
           } catch (e) {}
           setTimeout(function () {
-            fx.concat([heroFx]).forEach(function (f) {
+            fx.concat([heroFx, motionFx, descriptionFx]).forEach(function (f) {
               f.el.style.setProperty("--am-ink", getComputedStyle(f.el).color);
             });
           }, 60);

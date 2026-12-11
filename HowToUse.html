@@ -21,25 +21,32 @@
   <main class="wrap">
     <p class="eyebrow">Documentation</p>
     <h1>How to use AlphaMotion</h1>
-    <p class="lead">Install the package, add the stylesheet, then animate text in plain HTML, JavaScript, or React.</p>
+    <p class="lead">Install the package, import the stylesheet, and initialize text in plain HTML, JavaScript, or React.</p>
     <div class="grid">
-      <article class="card"><h2>Plain HTML</h2><p>Use a <code>data-am</code> attribute and initialize all matching elements with <code>alphamotion.auto()</code>.</p></article>
-      <article class="card"><h2>JavaScript</h2><p>Target one element and choose any animation name from the gallery.</p></article>
-      <article class="card"><h2>React</h2><p>Render the <code>AlphaMotion</code> component and pass its animation through the <code>fx</code> prop.</p></article>
-      <article class="card"><h2>CDN</h2><p>Add the stylesheet and script directly when you do not use a package manager.</p></article>
+      <article class="card"><h2>Plain HTML</h2><p>Import the stylesheet and initialize matching elements with <code>alphamotion.auto()</code>.</p></article>
+      <article class="card"><h2>JavaScript</h2><p>Target an element and choose any animation name from the gallery.</p></article>
+      <article class="card"><h2>React</h2><p>Use refs, <code>useEffect</code>, and cleanup to initialize animations safely.</p></article>
+      <article class="card"><h2>Styles</h2><p>Import <code>alphamotion/style.css</code> once in your application.</p></article>
     </div>
     <section class="steps" aria-label="Setup steps">
       <article class="step"><span class="step-no">1</span><div><h2>Install the package</h2><p>Install AlphaMotion from npm in your project.</p><pre class="code">npm install alphamotion</pre></div></article>
-      <article class="step"><span class="step-no">2</span><div><h2>Add the styles</h2><p>Import the stylesheet once in your app entry point.</p><pre class="code">import 'alphamotion/style.css';</pre></div></article>
-      <article class="step"><span class="step-no">3</span><div><h2>Animate with HTML</h2><p>Add an animation name to any text element and initialize it.</p><pre class="code">&lt;h1 data-am="slice"&gt;Your text&lt;/h1&gt;
-&lt;script&gt;
-  alphamotion.auto();
-&lt;/script&gt;</pre></div></article>
-      <article class="step"><span class="step-no">4</span><div><h2>Animate with React</h2><p>Use the component and choose one of the twenty animation effects.</p><pre class="code">import { AlphaMotion } from 'alphamotion/react';
+      <article class="step"><span class="step-no">2</span><div><h2>Import the styles and package</h2><p>Import both in your application entry or component.</p><pre class="code">import 'alphamotion/style.css';
+import { alphamotion } from 'alphamotion';</pre></div></article>
+      <article class="step"><span class="step-no">3</span><div><h2>Use in HTML or JavaScript</h2><p>Initialize matching elements after the page renders.</p><pre class="code">&lt;h1 data-am="slice"&gt;Your text&lt;/h1&gt;
 
-&lt;AlphaMotion as="h1" fx="slice"&gt;
-  Your text
-&lt;/AlphaMotion&gt;</pre></div></article>
+alphamotion.auto();</pre></div></article>
+      <article class="step"><span class="step-no">4</span><div><h2>Use in React</h2><p>Use refs and cleanup inside <code>useEffect</code>.</p><pre class="code">import { useEffect, useRef } from 'react';
+import 'alphamotion/style.css';
+import { alphamotion } from 'alphamotion';
+
+const ref = useRef(null);
+
+useEffect(() =&gt; {
+  const animation = alphamotion(ref.current, 'slice');
+  return () =&gt; animation.destroy();
+}, []);
+
+&lt;h1 ref={ref}&gt;Your text&lt;/h1&gt;</pre></div></article>
     </section>
   </main>
   <footer class="footer">

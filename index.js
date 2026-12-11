@@ -1,3 +1,5 @@
+import "./style.css";
+
 export const animations = [
   "slice",
   "orbit",
@@ -106,6 +108,7 @@ export function alphamotion(target, animation = "slice", options = {}) {
   const { autoplay = true, onView = false } = options;
   const text = splitText(element, animation);
   element.setAttribute("data-am", animation);
+  element.setAttribute("data-am-ready", "");
   element.classList.add(`am-${animation}`);
   element.style.setProperty("--am-ink", getComputedStyle(element).color);
 
@@ -159,13 +162,48 @@ export function alphamotion(target, animation = "slice", options = {}) {
       element.classList.remove(`am-${animation}`, "am-play");
       element.removeAttribute("aria-label");
       element.removeAttribute("data-am");
+      element.removeAttribute("data-am-ready");
     }
   };
 }
 
 alphamotion.auto = (root = document, options = {}) =>
-  Array.from(root.querySelectorAll("[data-am]")).map((element) =>
+  Array.from(root.querySelectorAll("[data-am]:not([data-am-ready])")).map((element) =>
     alphamotion(element, element.getAttribute("data-am"), options)
   );
+
+function initializeReadyElements() {
+  if (typeof document === "undefined") return;
+  alphamotion.auto();
+}
+
+if (typeof window !== "undefined" && typeof document !== "undefined") {
+  const start = () => {
+    initializeReadyElements();
+
+    const observer = new MutationObserver((mutations) => {
+      const hasNewAnimation = mutations.some((mutation) =>
+        Array.from(mutation.addedNodes).some((node) => {
+          if (!(node instanceof Element)) return false;
+          return node.matches("[data-am]:not([data-am-ready])") ||
+            node.querySelector("[data-am]:not([data-am-ready])");
+        })
+      );
+
+      if (hasNewAnimation) initializeReadyElements();
+    });
+
+    observer.observe(document.documentElement, {
+      childList: true,
+      subtree: true
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+}
 
 export default alphamotion;
