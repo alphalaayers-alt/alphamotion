@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Use AlphaMotion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site-pages.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="AlphaMotion.html"><span class="mark">α</span> AlphaMotion</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="AlphaMotion.html#gallery">Animations</a>
+      <a class="on" href="HowToUse.html">How to Use</a>
+      <a class="btn" href="https://www.npmjs.com/package/alphamotion">npm</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <p class="eyebrow">Documentation</p>
+    <h1>How to use AlphaMotion</h1>
+    <p class="lead">Install the package, add the stylesheet, then animate text in plain HTML, JavaScript, or React.</p>
+    <div class="grid">
+      <article class="card"><h2>Plain HTML</h2><p>Use a <code>data-am</code> attribute and initialize all matching elements with <code>alphamotion.auto()</code>.</p></article>
+      <article class="card"><h2>JavaScript</h2><p>Target one element and choose any animation name from the gallery.</p></article>
+      <article class="card"><h2>React</h2><p>Render the <code>AlphaMotion</code> component and pass its animation through the <code>fx</code> prop.</p></article>
+      <article class="card"><h2>CDN</h2><p>Add the stylesheet and script directly when you do not use a package manager.</p></article>
+    </div>
+    <section class="steps" aria-label="Setup steps">
+      <article class="step"><span class="step-no">1</span><div><h2>Install the package</h2><p>Install AlphaMotion from npm in your project.</p><pre class="code">npm install alphamotion</pre></div></article>
+      <article class="step"><span class="step-no">2</span><div><h2>Add the styles</h2><p>Import the stylesheet once in your app entry point.</p><pre class="code">import 'alphamotion/style.css';</pre></div></article>
+      <article class="step"><span class="step-no">3</span><div><h2>Animate with HTML</h2><p>Add an animation name to any text element and initialize it.</p><pre class="code">&lt;h1 data-am="slice"&gt;Your text&lt;/h1&gt;
+&lt;script&gt;
+  alphamotion.auto();
+&lt;/script&gt;</pre></div></article>
+      <article class="step"><span class="step-no">4</span><div><h2>Animate with React</h2><p>Use the component and choose one of the twenty animation effects.</p><pre class="code">import { AlphaMotion } from 'alphamotion/react';
+
+&lt;AlphaMotion as="h1" fx="slice"&gt;
+  Your text
+&lt;/AlphaMotion&gt;</pre></div></article>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>Made and powered by <a href="https://alphalayers.in">AlphaLayers</a>.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="Privacy.html">Privacy Policy</a><a href="Terms.html">Terms &amp; Conditions</a><a href="Blog.html">Blog</a><a href="About.html">About</a>
+    </nav>
+  </footer>
+</body>
+</html>
