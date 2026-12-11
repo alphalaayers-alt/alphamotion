@@ -20,7 +20,7 @@ export const animations = [
   "slot",
   "stamp",
   "wave",
-  "ghost"
+  "ghost",
 ];
 
 const reducedMotion = () =>
@@ -63,7 +63,7 @@ function splitText(element, animation) {
         rd: Math.random().toFixed(2),
         x: `${Math.cos(angle) * distance}px`,
         y: `${Math.sin(angle) * distance}px`,
-        r: `${Math.random() * 180 - 90}deg`
+        r: `${Math.random() * 180 - 90}deg`,
       };
 
       Object.entries(values).forEach(([key, value]) => {
@@ -97,7 +97,8 @@ export function alphamotion(target, animation = "slice", options = {}) {
     throw new Error("alphamotion: document is not available");
   }
 
-  const element = typeof target === "string" ? document.querySelector(target) : target;
+  const element =
+    typeof target === "string" ? document.querySelector(target) : target;
   if (!element) {
     throw new Error("alphamotion: element not found");
   }
@@ -163,13 +164,13 @@ export function alphamotion(target, animation = "slice", options = {}) {
       element.removeAttribute("aria-label");
       element.removeAttribute("data-am");
       element.removeAttribute("data-am-ready");
-    }
+    },
   };
 }
 
 alphamotion.auto = (root = document, options = {}) =>
-  Array.from(root.querySelectorAll("[data-am]:not([data-am-ready])")).map((element) =>
-    alphamotion(element, element.getAttribute("data-am"), options)
+  Array.from(root.querySelectorAll("[data-am]:not([data-am-ready])")).map(
+    (element) => alphamotion(element, element.getAttribute("data-am"), options)
   );
 
 function initializeReadyElements() {
@@ -185,8 +186,10 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
       const hasNewAnimation = mutations.some((mutation) =>
         Array.from(mutation.addedNodes).some((node) => {
           if (!(node instanceof Element)) return false;
-          return node.matches("[data-am]:not([data-am-ready])") ||
-            node.querySelector("[data-am]:not([data-am-ready])");
+          return (
+            node.matches("[data-am]:not([data-am-ready])") ||
+            node.querySelector("[data-am]:not([data-am-ready])")
+          );
         })
       );
 
@@ -195,7 +198,7 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
 
     observer.observe(document.documentElement, {
       childList: true,
-      subtree: true
+      subtree: true,
     });
   };
 
@@ -207,3 +210,5 @@ if (typeof window !== "undefined" && typeof document !== "undefined") {
 }
 
 export default alphamotion;
+
+// add
