@@ -33,43 +33,58 @@ function splitText(element, animation) {
 
   const characters = Array.from(text);
   const center = (characters.length - 1) / 2;
+  let characterIndex = 0;
 
-  characters.forEach((character, index) => {
-    const span = document.createElement("span");
-    span.className = "am-ch";
-    span.setAttribute("aria-hidden", "true");
+  text.split(/(\s+)/).forEach((segment) => {
+    if (!segment) return;
 
-    const angle = Math.random() * Math.PI * 2;
-    const distance = 70 + Math.random() * 90;
-    const values = {
-      i: index,
-      d: Math.abs(index - center).toFixed(2),
-      s: ((index - center) / (center || 1)).toFixed(2),
-      rd: Math.random().toFixed(2),
-      x: `${Math.cos(angle) * distance}px`,
-      y: `${Math.sin(angle) * distance}px`,
-      r: `${Math.random() * 180 - 90}deg`
-    };
-
-    Object.entries(values).forEach(([key, value]) => {
-      span.style.setProperty(`--${key}`, value);
-    });
-
-    if (character === " ") {
-      span.innerHTML = "&nbsp;";
-    } else if (animation === "slice") {
-      span.append(character);
-      ["t", "b"].forEach((half) => {
-        const part = document.createElement("span");
-        part.className = `am-${half}`;
-        part.textContent = character;
-        span.append(part);
-      });
-    } else {
-      span.textContent = character;
+    if (/^\s+$/.test(segment)) {
+      element.append(document.createTextNode(segment));
+      return;
     }
 
-    element.append(span);
+    const word = document.createElement("span");
+    word.className = "am-word";
+
+    Array.from(segment).forEach((character) => {
+      const span = document.createElement("span");
+      span.className = "am-ch";
+      span.setAttribute("aria-hidden", "true");
+      span.dataset.even = characterIndex % 2 ? "1" : "0";
+
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 70 + Math.random() * 90;
+      const values = {
+        i: characterIndex,
+        d: Math.abs(characterIndex - center).toFixed(2),
+        s: ((characterIndex - center) / (center || 1)).toFixed(2),
+        rd: Math.random().toFixed(2),
+        x: `${Math.cos(angle) * distance}px`,
+        y: `${Math.sin(angle) * distance}px`,
+        r: `${Math.random() * 180 - 90}deg`
+      };
+
+      Object.entries(values).forEach(([key, value]) => {
+        span.style.setProperty(`--${key}`, value);
+      });
+
+      if (animation === "slice") {
+        span.append(character);
+        ["t", "b"].forEach((half) => {
+          const part = document.createElement("span");
+          part.className = `am-${half}`;
+          part.textContent = character;
+          span.append(part);
+        });
+      } else {
+        span.textContent = character;
+      }
+
+      word.append(span);
+      characterIndex++;
+    });
+
+    element.append(word);
   });
 
   return text;

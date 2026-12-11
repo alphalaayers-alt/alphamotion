@@ -1,6 +1,6 @@
 {
   "name": "alphamotion",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Twenty lightweight text reveal animations for plain HTML and JavaScript.",
   "type": "module",
   "main": "./index.js",

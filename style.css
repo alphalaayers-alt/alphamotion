@@ -1,5 +1,6 @@
-[data-am]{--am-a:#ff4d6d;--am-b:#3ee6d0;--am-c:#ffd23f;--am-ease:cubic-bezier(.2,.9,.25,1);white-space:pre-wrap}
-.am-ch{display:inline-block;position:relative}
+[data-am]{--am-a:#ff4d6d;--am-b:#3ee6d0;--am-c:#ffd23f;--am-ease:cubic-bezier(.2,.9,.25,1)}
+.am-word{display:inline-block;white-space:nowrap;font:inherit;line-height:inherit}
+.am-ch{display:inline-block;position:relative;font:inherit;line-height:inherit}
 .am-scan{position:relative}
 .am-beam{position:absolute;top:-10%;bottom:-10%;left:0;width:3px;background:#fff;box-shadow:0 0 18px 6px var(--am-b),0 0 40px 14px rgba(255,77,109,.5);opacity:0;pointer-events:none}
 .am-beam.am-play{animation:am-beam var(--am-beam-dur,.9s) linear both}
@@ -29,10 +30,10 @@
 .am-fold .am-ch{transform-style:preserve-3d}
 .am-fold:not(.am-play) .am-ch{opacity:0}
 .am-fold.am-play .am-ch{animation:am-fold .7s var(--am-ease) both;animation-delay:calc(var(--i)*55ms)}
-.am-fold .am-ch:nth-child(odd){transform-origin:50% 0}
-.am-fold .am-ch:nth-child(even){transform-origin:50% 100%}
+.am-fold .am-ch[data-even="0"]{transform-origin:50% 0}
+.am-fold .am-ch[data-even="1"]{transform-origin:50% 100%}
 @keyframes am-fold{from{opacity:0;transform:rotateX(-110deg)}to{opacity:1;transform:rotateX(0)}}
-.am-fold.am-play .am-ch:nth-child(even){animation-name:am-foldUp}
+.am-fold.am-play .am-ch[data-even="1"]{animation-name:am-foldUp}
 @keyframes am-foldUp{from{opacity:0;transform:rotateX(110deg)}to{opacity:1;transform:rotateX(0)}}
 
 .am-burst:not(.am-play) .am-ch{opacity:0}
@@ -63,7 +64,7 @@
 
 .am-weave:not(.am-play) .am-ch{opacity:0}
 .am-weave.am-play .am-ch{animation:am-weaveA .7s var(--am-ease) both;animation-delay:calc(var(--i)*45ms)}
-.am-weave.am-play .am-ch:nth-child(even){animation-name:am-weaveB}
+.am-weave.am-play .am-ch[data-even="1"]{animation-name:am-weaveB}
 @keyframes am-weaveA{from{opacity:0;transform:translateY(-1.6em) skewX(18deg)}to{opacity:1;transform:none}}
 @keyframes am-weaveB{from{opacity:0;transform:translateY(1.6em) skewX(-18deg)}to{opacity:1;transform:none}}
 
@@ -78,7 +79,7 @@
 .am-mirror .am-ch{transform-style:preserve-3d}
 .am-mirror:not(.am-play) .am-ch{opacity:0}
 .am-mirror.am-play .am-ch{animation:am-flipL .75s var(--am-ease) both;animation-delay:calc(var(--i)*55ms)}
-.am-mirror.am-play .am-ch:nth-child(even){animation-name:am-flipR}
+.am-mirror.am-play .am-ch[data-even="1"]{animation-name:am-flipR}
 @keyframes am-flipL{from{opacity:0;transform:rotateY(-180deg) scale(.7)}to{opacity:1;transform:none}}
 @keyframes am-flipR{from{opacity:0;transform:rotateY(180deg) scale(.7)}to{opacity:1;transform:none}}
 
