@@ -1,12 +1,12 @@
 # AlphaMotion
 
-AlphaMotion is a lightweight collection of 20 text reveal animations for plain HTML, JavaScript, React, Next.js, Vite, and other modern frontend projects.
+AlphaMotion is a lightweight collection of motion effects for modern websites and React apps.
 
 The package includes its CSS. For React, use refs and `useEffect` so initialization and cleanup are predictable.
 
 ## Features
 
-- 20 text reveal animations
+- 20 current text reveal animations
 - Plain HTML and JavaScript support
 - React and Next.js support
 - Automatic CSS loading
