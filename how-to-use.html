@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Use AlphaMotion – Installation &amp; Examples</title>
+  <meta name="description" content="Learn how to install and use AlphaMotion with HTML, JavaScript, React and Next.js. Includes setup examples, animation names and cleanup guidance.">
+  <meta name="keywords" content="alphamotion setup, npm animation library, react animation, next.js animation, javascript text animation">
+  <meta name="author" content="AlphaMotion">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://alphamotion.alphalayers.in/how-to-use">
+  <meta name="theme-color" content="#070A09">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AlphaMotion">
+  <meta property="og:title" content="How to Use AlphaMotion">
+  <meta property="og:description" content="Install and use AlphaMotion with HTML, JavaScript, React and Next.js.">
+  <meta property="og:url" content="https://alphamotion.alphalayers.in/how-to-use">
+  <meta property="og:image" content="https://alphamotion.alphalayers.in/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Use AlphaMotion">
+  <meta name="twitter:description" content="Install and use AlphaMotion with HTML, JavaScript, React and Next.js.">
+  <meta name="twitter:image" content="https://alphamotion.alphalayers.in/images/og-image.png">
+  <link rel="icon" href="/images/feviocn.png" type="image/png">
+  <link rel="apple-touch-icon" href="/images/feviocn.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site-pages.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://alphamotion.alphalayers.in/"},
+      {"@type": "ListItem", "position": 2, "name": "How to Use", "item": "https://alphamotion.alphalayers.in/how-to-use"}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I install AlphaMotion?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Run npm install alphamotion in your project."}
+      },
+      {
+        "@type": "Question",
+        "name": "Is AlphaMotion free?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Yes. AlphaMotion is free and open source under the MIT license."}
+      },
+      {
+        "@type": "Question",
+        "name": "Which frameworks are supported?",
+        "acceptedAnswer": {"@type": "Answer", "text": "AlphaMotion works with plain HTML, JavaScript, React, Next.js and other modern frontend frameworks."}
+      },
+      {
+        "@type": "Question",
+        "name": "How large is the package?",
+        "acceptedAnswer": {"@type": "Answer", "text": "The package is lightweight and has no runtime dependencies."}
+      },
+      {
+        "@type": "Question",
+        "name": "Which browsers are supported?",
+        "acceptedAnswer": {"@type": "Answer", "text": "AlphaMotion supports modern browsers with CSS animations and ES modules."}
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/" aria-label="AlphaMotion home"><img class="brand-logo" src="images/logo.png" alt="AlphaMotion logo" width="1654" height="501"></a>
+    <nav class="nav-links" id="secondaryLinks" aria-label="Main navigation">
+      <a href="/#gallery">Animations</a>
+      <a class="on" href="/how-to-use">How to Use</a>
+      <a href="/blog">Blog</a>
+      <a href="/about">About</a>
+      <a class="btn" href="https://www.npmjs.com/package/alphamotion">npm</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="secondaryLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
+  <main class="wrap">
+    <p class="eyebrow">Documentation</p>
+    <h1>How to use AlphaMotion</h1>
+    <p class="lead">Lightweight motion effects for modern websites and React apps.</p>
+    <div class="grid">
+      <article class="card"><h2>Plain HTML</h2><p>Import the stylesheet and initialize matching elements with <code>alphamotion.auto()</code>.</p></article>
+      <article class="card"><h2>JavaScript</h2><p>Target an element and choose any animation name from the gallery.</p></article>
+      <article class="card"><h2>React &amp; Next.js</h2><p>Use refs, a client component, dynamic import, and cleanup for safe initialization.</p></article>
+      <article class="card"><h2>Styles</h2><p>Import <code>alphamotion/style.css</code> once in your application.</p></article>
+    </div>
+    <section class="steps" aria-label="Setup steps">
+      <article class="step"><span class="step-no">1</span><div><h2>Install the package</h2><p>Install AlphaMotion from npm in your project.</p><pre class="code">npm install alphamotion</pre></div></article>
+      <article class="step"><span class="step-no">2</span><div><h2>Import the styles and package</h2><p>Import both in your application entry or component.</p><pre class="code">import 'alphamotion/style.css';
+import { alphamotion } from 'alphamotion';</pre></div></article>
+      <article class="step"><span class="step-no">3</span><div><h2>Use in HTML or JavaScript</h2><p>Initialize matching elements after the page renders.</p><pre class="code">&lt;h1 data-am="slice"&gt;Your text&lt;/h1&gt;
+
+alphamotion.auto();</pre></div></article>
+      <article class="step"><span class="step-no">4</span><div><h2>Use in Next.js</h2><p>Use a Client Component and dynamic import to avoid server-side browser APIs.</p><pre class="code">'use client';
+
+import { useEffect, useRef } from 'react';
+import 'alphamotion/style.css';
+
+export default function Intro() {
+  const introRef = useRef(null);
+
+  useEffect(() =&gt; {
+    let animation;
+    let cancelled = false;
+
+    import('alphamotion')
+      .then(({ alphamotion }) =&gt; {
+        if (cancelled || !introRef.current) return;
+        animation = alphamotion(introRef.current, 'fold', {
+          autoplay: true,
+          onView: true
+        });
+      })
+      .catch((error) =&gt; {
+        console.error('Could not initialize the animation.', error);
+      });
+
+    return () =&gt; {
+      cancelled = true;
+      animation?.destroy();
+    };
+  }, []);
+
+  return &lt;h1 ref={introRef}&gt;Make every moment special&lt;/h1&gt;;
+}</pre></div></article>
+    </section>
+    <section class="panel" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      <h3>How do I install AlphaMotion?</h3>
+      <p>Run <code>npm install alphamotion</code> in your project.</p>
+      <h3>Is AlphaMotion free?</h3>
+      <p>Yes. AlphaMotion is free and open source under the MIT license.</p>
+      <h3>Which frameworks are supported?</h3>
+      <p>AlphaMotion works with plain HTML, JavaScript, React, Next.js and other modern frontend frameworks.</p>
+      <h3>How large is the package?</h3>
+      <p>The package is lightweight and has no runtime dependencies.</p>
+      <h3>Which browsers are supported?</h3>
+      <p>AlphaMotion supports modern browsers with CSS animations and ES modules.</p>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>Made and powered by <a href="https://alphalayers.in">AlphaLayers</a>.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/privacy">Privacy Policy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a><a href="/blog">Blog</a><a href="/about">About</a>
+    </nav>
+  </footer>
+  <script src="site-pages.js"></script>
+</body>
+</html>

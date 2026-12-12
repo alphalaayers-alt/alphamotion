@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alphamotion.alphalayers.in/sitemap.xml
