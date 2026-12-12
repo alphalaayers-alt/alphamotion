@@ -12,13 +12,16 @@
 <body>
   <header class="nav">
     <a class="brand" href="index.html" aria-label="AlphaMotion home"><img class="brand-logo" src="images/logo.png" alt="AlphaMotion logo"></a>
-    <nav class="nav-links" aria-label="Main navigation">
+    <nav class="nav-links" id="secondaryLinks" aria-label="Main navigation">
       <a href="index.html#gallery">Animations</a>
       <a class="on" href="HowToUse.html">How to Use</a>
       <a href="Blog.html">Blog</a>
       <a href="About.html">About</a>
       <a class="btn" href="https://www.npmjs.com/package/alphamotion">npm</a>
     </nav>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="secondaryLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </header>
   <main class="wrap">
     <p class="eyebrow">Documentation</p>
@@ -27,7 +30,7 @@
     <div class="grid">
       <article class="card"><h2>Plain HTML</h2><p>Import the stylesheet and initialize matching elements with <code>alphamotion.auto()</code>.</p></article>
       <article class="card"><h2>JavaScript</h2><p>Target an element and choose any animation name from the gallery.</p></article>
-      <article class="card"><h2>React</h2><p>Use refs, <code>useEffect</code>, and cleanup to initialize animations safely.</p></article>
+      <article class="card"><h2>React &amp; Next.js</h2><p>Use refs, a client component, dynamic import, and cleanup for safe initialization.</p></article>
       <article class="card"><h2>Styles</h2><p>Import <code>alphamotion/style.css</code> once in your application.</p></article>
     </div>
     <section class="steps" aria-label="Setup steps">
@@ -37,18 +40,38 @@ import { alphamotion } from 'alphamotion';</pre></div></article>
       <article class="step"><span class="step-no">3</span><div><h2>Use in HTML or JavaScript</h2><p>Initialize matching elements after the page renders.</p><pre class="code">&lt;h1 data-am="slice"&gt;Your text&lt;/h1&gt;
 
 alphamotion.auto();</pre></div></article>
-      <article class="step"><span class="step-no">4</span><div><h2>Use in React</h2><p>Use refs and cleanup inside <code>useEffect</code>.</p><pre class="code">import { useEffect, useRef } from 'react';
+      <article class="step"><span class="step-no">4</span><div><h2>Use in Next.js</h2><p>Use a Client Component and dynamic import to avoid server-side browser APIs.</p><pre class="code">'use client';
+
+import { useEffect, useRef } from 'react';
 import 'alphamotion/style.css';
-import { alphamotion } from 'alphamotion';
 
-const ref = useRef(null);
+export default function Intro() {
+  const introRef = useRef(null);
 
-useEffect(() =&gt; {
-  const animation = alphamotion(ref.current, 'slice');
-  return () =&gt; animation.destroy();
-}, []);
+  useEffect(() =&gt; {
+    let animation;
+    let cancelled = false;
 
-&lt;h1 ref={ref}&gt;Your text&lt;/h1&gt;</pre></div></article>
+    import('alphamotion')
+      .then(({ alphamotion }) =&gt; {
+        if (cancelled || !introRef.current) return;
+        animation = alphamotion(introRef.current, 'fold', {
+          autoplay: true,
+          onView: true
+        });
+      })
+      .catch((error) =&gt; {
+        console.error('Could not initialize the animation.', error);
+      });
+
+    return () =&gt; {
+      cancelled = true;
+      animation?.destroy();
+    };
+  }, []);
+
+  return &lt;h1 ref={introRef}&gt;Make every moment special&lt;/h1&gt;;
+}</pre></div></article>
     </section>
   </main>
   <footer class="footer">
@@ -57,5 +80,6 @@ useEffect(() =&gt; {
       <a href="Privacy.html">Privacy Policy</a><a href="Terms.html">Terms &amp; Conditions</a><a href="Blog.html">Blog</a><a href="About.html">About</a>
     </nav>
   </footer>
+  <script src="site-pages.js"></script>
 </body>
 </html>

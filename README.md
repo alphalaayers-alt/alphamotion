@@ -204,7 +204,7 @@ export function AnimatedText({ children, animation = "slice" }) {
 
 ## Next.js
 
-AlphaMotion uses browser APIs, so it should be imported from a Client Component.
+AlphaMotion uses browser APIs, so use it from a Client Component. Dynamic import prevents server-side execution and keeps the effect safe during navigation and Strict Mode.
 
 ### 1. Install AlphaMotion
 
@@ -219,33 +219,57 @@ npm install alphamotion
 
 import { useEffect, useRef } from "react";
 import "alphamotion/style.css";
-import { alphamotion } from "alphamotion";
 
-export default function Hero() {
-  const headingRef = useRef<HTMLHeadingElement>(null);
+export default function WishfulMomentsApp({ initialStep = "home" }) {
+  const isCreatePage = initialStep === "occasion";
+  const introRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (!headingRef.current) return;
+    let animation;
+    let cancelled = false;
 
-    const animation = alphamotion(headingRef.current, "slice");
-    return () => animation.destroy();
+    import("alphamotion")
+      .then(({ alphamotion }) => {
+        if (cancelled || !introRef.current) return;
+
+        animation = alphamotion(introRef.current, "fold", {
+          autoplay: true,
+          onView: true
+        });
+      })
+      .catch((error) => {
+        console.error("Could not initialize the intro text animation.", error);
+      });
+
+    return () => {
+      cancelled = true;
+      animation?.destroy();
+    };
   }, []);
 
-  return <h1 ref={headingRef}>Make every moment special</h1>;
+  return (
+    <section>
+      <h1 ref={introRef}>
+        {isCreatePage ? "Create your moment" : "Make every moment special"}
+      </h1>
+    </section>
+  );
 }
 ```
+
+The `cancelled` guard prevents initialization if the component unmounts before the dynamic import finishes. The optional cleanup removes the animation when the component unmounts.
 
 ### 3. Render it from a page
 
 ```tsx
-import Hero from "./Hero";
+import WishfulMomentsApp from "./WishfulMomentsApp";
 
 export default function Page() {
-  return <Hero />;
+  return <WishfulMomentsApp initialStep="home" />;
 }
 ```
 
-Do not import AlphaMotion from a Server Component.
+Do not statically import AlphaMotion from a Server Component. Keep the dynamic import inside the Client Component effect.
 
 ## Vite
 
